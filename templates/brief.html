@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Content Brief - {{ brief.topic|truncatechars:30 }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="brief-header">
+        <div class="brief-title-section">
+            <h1 class="page-title">{{ brief.topic }}</h1>
+            <div class="brief-meta-info">
+                <span class="meta-item">
+                    <i class="fas fa-calendar"></i>
+                    {{ brief.created_at|date:"F d, Y" }}
+                </span>
+                <span class="meta-item">
+                    <i class="fas fa-palette"></i>
+                    {{ brief.get_tone_display }}
+                </span>
+                <span class="meta-item">
+                    <i class="fas fa-align-left"></i>
+                    {{ brief.word_count_target }} words target
+                </span>
+            </div>
+        </div>
+        <div class="brief-actions">
+            <a href="{% url 'export_pdf' brief.id %}" class="action-btn primary">
+                <i class="fas fa-download"></i>
+                Export PDF
+            </a>
+        </div>
+    </div>
+
+    <div class="brief-content-full">
+        {% if brief.target_audience %}
+        <section class="brief-section">
+            <h2 class="section-title">
+                <i class="fas fa-users"></i>
+                Target Audience
+            </h2>
+            <div class="section-content">
+                {{ brief.target_audience }}
+            </div>
+        </section>
+        {% endif %}
+
+        <section class="brief-section">
+            <h2 class="section-title">
+                <i class="fas fa-key"></i>
+                Keywords
+            </h2>
+            <div class="section-content keywords-content">
+                {{ brief.keywords|linebreaks }}
+            </div>
+        </section>
+
+        <section class="brief-section">
+            <h2 class="section-title">
+                <i class="fas fa-list"></i>
+                Content Structure
+            </h2>
+            <div class="section-content headings-content">
+                {{ brief.headings|linebreaks }}
+            </div>
+        </section>
+
+        <section class="brief-section">
+            <h2 class="section-title">
+                <i class="fas fa-sitemap"></i>
+                Content Outline
+            </h2>
+            <div class="section-content outline-content">
+                {{ brief.content_outline|linebreaks }}
+            </div>
+        </section>
+
+        <section class="brief-section">
+            <h2 class="section-title">
+                <i class="fas fa-search"></i>
+                Meta Description
+            </h2>
+            <div class="section-content meta-content">
+                {{ brief.meta_description }}
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}
